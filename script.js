@@ -780,4 +780,41 @@
       else if (e.key === 'ArrowRight') updateLightbox(currentLbIndex + 1);
     });
   }
+
+  /* =========================================================
+     15. CONTACT FORM HANDLER
+     ========================================================= */
+  const contactForm = document.getElementById('contactForm');
+  const submitBtn = document.getElementById('contactSubmitBtn');
+  if (contactForm && submitBtn) {
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('contactName')?.value.trim() || '';
+      const email = document.getElementById('contactEmail')?.value.trim() || '';
+      const message = document.getElementById('contactMessage')?.value.trim() || '';
+
+      const subject = encodeURIComponent(`Portfolio Inquiry from ${name}`);
+      const body = encodeURIComponent(`Hi Ruveena,\n\n${message}\n\nBest regards,\n${name}\n${email}`);
+      const mailtoUrl = `mailto:ruveenasinali@gmail.com?subject=${subject}&body=${body}`;
+
+      window.location.href = mailtoUrl;
+
+      const originalText = submitBtn.innerHTML;
+      submitBtn.innerHTML = '<span>MESSAGE SENT ✓</span>';
+      submitBtn.style.background = '#27ae60';
+
+      setTimeout(() => {
+        submitBtn.innerHTML = originalText;
+        submitBtn.style.background = '';
+        contactForm.reset();
+      }, 3500);
+    });
+  }
+
+  /* =========================================================
+     16. FOOTER YEAR
+     ========================================================= */
+  const footerYear = document.getElementById('footerYear');
+  if (footerYear) footerYear.textContent = new Date().getFullYear();
+
 })();
